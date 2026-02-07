@@ -1,1182 +1,585 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Globe Printing Shop - Premium Printing Services</title>
-
-  <!-- Bootstrap CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Font Awesome CDN -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-
-  <!-- AOS Animation CDN -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --primary: #0d6efd;
-      --primary-dark: #0a58ca;
-      --secondary: #ff6b6b;
-      --accent: #ffd700;
-      --light-bg: #f8f9fa;
-      --text-dark: #2c3e50;
-      --text-light: #7f8c8d;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      scroll-behavior: smooth;
-      background: var(--light-bg);
-      color: var(--text-dark);
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-    }
-
-    /* Navbar Styling */
-    .navbar {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      padding: 15px 0;
-      transition: all 0.3s ease;
-    }
-
-    .navbar.scrolled {
-      padding: 10px 0;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-    }
-
-    .navbar-brand {
-      font-size: 24px !important;
-      font-weight: 700 !important;
-      color: white !important;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .navbar a {
-      color: white !important;
-      font-weight: 500;
-      margin: 0 10px;
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .navbar a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .navbar a:hover::after {
-      width: 100%;
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: white;
-      padding: 200px 0 120px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      top: -150px;
-      right: -100px;
-      animation: float 6s ease-in-out infinite;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 50%;
-      bottom: -100px;
-      left: -80px;
-      animation: float 8s ease-in-out infinite reverse;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(40px); }
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero h1 {
-      font-size: 4.5rem;
-      margin-bottom: 20px;
-      color: white;
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
-      animation: slideDown 0.8s ease;
-    }
-
-    .hero-subtitle {
-      font-size: 1.5rem;
-      color: #e7f0ff;
-      margin-bottom: 20px;
-      animation: slideUp 0.8s ease 0.2s backwards;
-    }
-
-    .hero-description {
-      font-size: 1.15rem;
-      color: rgba(255,255,255,0.9);
-      max-width: 700px;
-      margin: 0 auto 40px;
-      line-height: 1.6;
-      animation: slideUp 0.8s ease 0.4s backwards;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: slideUp 0.8s ease 0.6s backwards;
-    }
-
-    /* Section Styling */
-    .section {
-      padding: 80px 0;
-    }
-
-    .section-title {
-      font-size: 3rem;
-      margin-bottom: 50px;
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      width: 100px;
-      height: 5px;
-      background: linear-gradient(90deg, var(--secondary), var(--accent));
-      bottom: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    /* Stats Section */
-    .stats-section {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      padding: 60px 0;
-      margin: 60px 0;
-    }
-
-    .stat-item {
-      text-align: center;
-      padding: 30px;
-    }
-
-    .stat-number {
-      font-size: 3.5rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .stat-label {
-      font-size: 1.2rem;
-      margin-top: 10px;
-      opacity: 0.9;
-    }
-
-    /* About Section */
-    .about-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .about-text h2 {
-      font-size: 2.8rem;
-      margin-bottom: 20px;
-    }
-
-    .about-text p {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      color: var(--text-light);
-      margin-bottom: 20px;
-    }
-
-    .about-features {
-      list-style: none;
-      padding: 0;
-    }
-
-    .about-features li {
-      padding: 12px 0 12px 40px;
-      position: relative;
-      color: var(--text-light);
-      font-size: 1.05rem;
-      transition: transform 0.3s ease;
-    }
-
-    .about-features li:hover {
-      transform: translateX(10px);
-    }
-
-    .about-features li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--secondary);
-      font-weight: bold;
-      font-size: 1.5rem;
-    }
-
-    .about-image {
-      position: relative;
-      height: 400px;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    }
-
-    .about-image::before {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, rgba(13,110,253,0.3), rgba(255,107,107,0.3));
-      z-index: 2;
-    }
-
-    .about-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Service Cards */
-    .service-card {
-      background: white;
-      border-radius: 20px;
-      padding: 40px 25px;
-      text-align: center;
-      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
-      transition: all 0.4s ease;
-      border: 2px solid transparent;
-      overflow: hidden;
-      position: relative;
-      height: 100%;
-    }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      transition: left 0.4s ease;
-      z-index: -1;
-    }
-
-    .service-card:hover::before {
-      left: 0;
-    }
-
-    .service-card:hover {
-      transform: translateY(-15px);
-      box-shadow: 0 20px 50px rgba(13,110,253,0.2);
-    }
-
-    .service-card:hover h5,
-    .service-card:hover p {
-      color: white;
-    }
-
-    .service-card i {
-      font-size: 50px;
-      color: var(--primary);
-      margin-bottom: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 80px;
-      height: 80px;
-      background: rgba(13,110,253,0.1);
-      border-radius: 50%;
-      transition: all 0.3s ease;
-    }
-
-    .service-card:hover i {
-      color: white;
-      background: rgba(255,255,255,0.2);
-      transform: rotate(360deg) scale(1.1);
-    }
-
-    .service-card h5 {
-      font-size: 1.5rem;
-      margin: 15px 0;
-      color: var(--text-dark);
-      transition: all 0.3s ease;
-    }
-
-    .service-card p {
-      color: var(--text-light);
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-    }
-
-    /* Gallery Section */
-    .gallery-item {
-      position: relative;
-      border-radius: 15px;
-      overflow: hidden;
-      height: 280px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      cursor: pointer;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.1);
-    }
-
-    .gallery-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, rgba(13,110,253,0.8), rgba(255,107,107,0.8));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .gallery-item:hover .gallery-overlay {
-      opacity: 1;
-    }
-
-    .gallery-overlay i {
-      color: white;
-      font-size: 2.5rem;
-    }
-
-    /* Testimonials */
-    .testimonial-section {
-      background-color: var(--light-bg);
-      padding: 80px 0;
-    }
-
-    .testimonial-card {
-      background: white;
-      padding: 35px;
-      border-radius: 15px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      margin: 20px 0;
-      border-left: 5px solid var(--secondary);
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .testimonial-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-    }
-
-    .stars {
-      color: var(--accent);
-      font-size: 1.2rem;
-      margin-bottom: 15px;
-    }
-
-    .testimonial-text {
-      font-size: 1rem;
-      color: var(--text-light);
-      margin-bottom: 20px;
-      line-height: 1.7;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      font-weight: 600;
-      color: var(--text-dark);
-      font-size: 1.05rem;
-    }
-
-    .testimonial-role {
-      color: var(--text-light);
-      font-size: 0.9rem;
-      margin-top: 5px;
-    }
-
-    /* Contact Section */
-    .contact-section {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      padding: 80px 0;
-    }
-
-    .map-container {
-      margin-top: 50px;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      height: 400px;
-    }
-
-    .map-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .contact-info {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
-      margin-top: 50px;
-    }
-
-    .contact-item {
-      text-align: center;
-      padding: 30px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 15px;
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-    }
-
-    .contact-item:hover {
-      transform: translateY(-10px);
-      background: rgba(255,255,255,0.15);
-    }
-
-    .contact-item i {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-      color: var(--accent);
-    }
-
-    .contact-item h5 {
-      color: white;
-      margin-bottom: 10px;
-    }
-
-    /* Button Styles */
-    .btn-primary {
-      background: var(--primary);
-      border: 2px solid var(--primary);
-      padding: 12px 30px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      border-radius: 50px;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(13,110,253,0.3);
-    }
-
-    .btn-outline-light {
-      border: 2px solid white;
-      color: white;
-      padding: 12px 30px;
-      font-weight: 600;
-      border-radius: 50px;
-      transition: all 0.3s ease;
-    }
-
-    .btn-outline-light:hover {
-      background: white;
-      color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-
-    /* Footer */
-    footer {
-      background: var(--primary-dark);
-      color: white;
-      padding: 50px 0 20px;
-    }
-
-    .footer-content {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 30px;
-      margin-bottom: 40px;
-    }
-
-    .footer-col h5 {
-      color: var(--accent);
-      margin-bottom: 20px;
-      font-size: 1.1rem;
-    }
-
-    .footer-col p,
-    .footer-col a {
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      margin-bottom: 10px;
-      transition: color 0.3s ease;
-    }
-
-    .footer-col a:hover {
-      color: var(--accent);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 15px;
-    }
-
-    .social-links a {
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255,255,255,0.1);
-      border-radius: 50%;
-      color: white;
-      transition: all 0.3s ease;
-    }
-
-    .social-links a:hover {
-      background: var(--secondary);
-    }
-
-    .footer-bottom {
-      text-align: center;
-      padding-top: 30px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.7);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      .hero-subtitle { font-size: 1.1rem; }
-      .about-content { grid-template-columns: 1fr; }
-      .contact-info { grid-template-columns: 1fr; }
-      .footer-content { grid-template-columns: 1fr 1fr; }
-      .section-title { font-size: 2rem; }
-    }
-
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Base Technologies | Premium IT Solutions</title>
+    <meta name="description" content="G-Base Technologies — enterprise IT solutions, repairs, and nationwide support across Sri Lanka. Fast turnarounds, certified technicians, and tailored business plans.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b6b3a; /* deep dark green */
+            --accent: #e9f7ef;  /* pale green / white tint */
+            --dark: #07220f;    /* near-black green */
+            --light: #ffffff;   /* white */
+            --muted: #cfead7;   /* muted green */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { background-color: var(--dark); color: var(--light); line-height: 1.6; overflow-x: hidden; }
+
+        /* Navigation */
+        nav { display:flex; justify-content:space-between; align-items:center; padding:18px 6%; background:rgba(255,255,255,0.02); position:fixed; width:100%; top:0; z-index:1000; backdrop-filter: blur(6px); }
+        .nav-toggle { display:none; width:44px; height:36px; background:transparent; border:0; cursor:pointer; align-items:center; justify-content:center; }
+        .nav-toggle span { display:block; width:22px; height:2px; background:var(--muted); border-radius:2px; position:relative; transition: all 200ms ease; }
+        .nav-toggle span::before, .nav-toggle span::after { content:""; position:absolute; left:0; width:22px; height:2px; background:var(--muted); border-radius:2px; transition: all 200ms ease; }
+        .nav-toggle span::before { top:-7px; }
+        .nav-toggle span::after { top:7px; }
+
+        .logo { font-size:1.25rem; font-weight:800; color:var(--light); letter-spacing:-0.5px; display:flex; align-items:center; }
+        .logo-img { filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); }
+
+        .nav-links { display:flex; list-style:none; }
+        .nav-links li { margin-left:26px; opacity:0; transform: translateY(-6px); }
+        .nav-links a { text-decoration:none; color:var(--muted); font-size:0.95rem; font-weight:600; transition:0.25s; }
+        .nav-links a:hover { color:var(--light); }
+        /* reveal nav items with stagger using --delay */
+        .nav-ready .nav-links li { opacity:1; transform: translateY(0); transition: all 420ms cubic-bezier(.2,.9,.3,1); transition-delay: var(--delay); }
+
+        /* animated header gradient */
+        nav::before { content:""; position:absolute; left:0; right:0; top:0; bottom:0; z-index:-1; background: linear-gradient(90deg, rgba(11,107,58,0.08), rgba(255,255,255,0.02)); mix-blend-mode: overlay; }
+
+        /* Hero */
+        .hero { min-height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:120px 20px 60px; background: linear-gradient(180deg, rgba(7,34,15,0.95) 0%, rgba(11,107,58,0.85) 60%); }
+        .hero h1 { font-size:3.4rem; margin-bottom:12px; color:var(--light); }
+        .hero p { font-size:1.05rem; color:var(--muted); max-width:720px; margin-bottom:24px; }
+
+        .btn { padding:12px 26px; border-radius:8px; text-decoration:none; font-weight:700; transition:0.2s; display:inline-block; }
+        .btn-primary { background:var(--light); color:var(--primary); box-shadow: 0 6px 18px rgba(11,107,58,0.18); }
+        .btn-outline { border:1px solid rgba(255,255,255,0.08); color:var(--light); background:transparent; }
+        .btn:hover { transform:translateY(-3px); }
+
+        /* Sections */
+        section { padding:80px 8%; }
+        .section-title { font-size:2.1rem; margin-bottom:36px; text-align:center; color:var(--light); }
+        .section-title span { color:var(--primary); }
+
+        /* Grid */
+        .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:24px; }
+
+        /* Glassmorphism cards */
+        .card { background: rgba(255,255,255,0.04); color:var(--light); padding:28px; border-radius:12px; border:1px solid rgba(255,255,255,0.06); transition:0.35s; box-shadow: 0 8px 30px rgba(2,10,6,0.55); backdrop-filter: blur(8px); }
+        .card:hover { transform:translateY(-8px); box-shadow: 0 18px 40px rgba(2,10,6,0.6); }
+        .card h3 { margin-bottom:12px; color:var(--accent); }
+        .card p, .card ul { color:var(--muted); }
+        .card ul { list-style:none; }
+        .card li { margin-bottom:8px; }
+        .card li::before { content:'▹'; color:var(--accent); margin-right:10px; }
+
+        /* Reveal on scroll */
+        .reveal { opacity:0; transform: translateY(18px); transition: all 600ms cubic-bezier(.2,.9,.3,1); }
+        .reveal.in-view { opacity:1; transform: translateY(0); }
+
+        /* Gallery thumbnails */
+        .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+        .thumb { background: rgba(255,255,255,0.03); border-radius:12px; padding:14px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.04); }
+        .thumb svg { width:100%; height:120px; display:block; }
+
+        /* Stats */
+        .stats-bar { display:flex; flex-direction:row; justify-content:space-around; gap:18px; background:var(--primary); color:var(--light); padding:28px; border-radius:12px; margin-top:36px; }
+        .stat-item h2 { font-size:2rem; }
+
+        /* Map */
+        .map-wrapper { display:flex; gap:20px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+        .map-card { flex:1 1 560px; background:transparent; border-radius:12px; overflow:hidden; box-shadow: 0 8px 30px rgba(2,10,6,0.5); }
+        .map-card iframe { width:100%; height:420px; border:0; display:block; }
+        .map-info { flex:0 1 320px; background:var(--light); color:var(--dark); padding:22px; border-radius:12px; }
+
+        /* Footer */
+        footer { background:linear-gradient(180deg, rgba(7,34,15,0.95), rgba(3,14,8,0.95)); padding:46px 8% 28px; color:var(--muted); text-align:center; }
+        .contact-info h2 { color:var(--light); margin-bottom:8px; }
+        .social-icons a { color:var(--muted); margin:0 10px; text-decoration:none; }
+
+        @media (max-width: 768px) {
+            .nav-toggle { display:flex; }
+            .nav-links { position:fixed; left:0; right:0; top:68px; background:linear-gradient(180deg, rgba(7,34,15,0.98), rgba(3,14,8,0.98)); padding:18px 6%; display:flex; flex-direction:column; gap:12px; transform:translateY(-8px); opacity:0; pointer-events:none; transition:all 260ms ease; }
+            .nav-open .nav-links { transform:translateY(0); opacity:1; pointer-events:auto; }
+            .nav-links li { margin-left:0; }
+            .map-card iframe { height:300px; }
+                .hero h1 { font-size:2rem; }
+        }
+
+            /* Sticky CTA */
+            #sticky-cta { position:fixed; right:20px; bottom:20px; z-index:1100; border-radius:10px; padding:12px 18px; box-shadow: 0 10px 30px rgba(2,10,6,0.45); }
+            @media (max-width:480px) { #sticky-cta { right:12px; bottom:12px; padding:10px 14px; } }
+    </style>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
-    <a class="navbar-brand" href="#">
-      <i class="fa-solid fa-globe"></i> Digital Globe
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="#portfolio">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<!-- Hero Section with Animated Background -->
-<section class="hero" id="home">
-  <div class="container hero-content">
-    <h1 data-aos="fade-down">Digital Globe Printing Shop</h1>
-    <p class="hero-subtitle" data-aos="fade-up">Transform Your Ideas Into Stunning Prints</p>
-    <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
-      Professional printing solutions for every need. From business cards to large format printing, 
-      we deliver exceptional quality with fast turnaround times.
-    </p>
-    <div class="hero-buttons">
-      <a href="#contact" class="btn btn-outline-light btn-lg" data-aos="zoom-in" data-aos-delay="400">
-        <i class="fa-solid fa-envelope"></i> Get a Free Quote
-      </a>
-      <a href="#services" class="btn btn-primary btn-lg" data-aos="zoom-in" data-aos-delay="500">
-        <i class="fa-solid fa-arrow-right"></i> Explore Services
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Stats Section -->
-<section class="stats-section" data-aos="fade-up">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-3" data-aos="fade-up">
-        <div class="stat-item">
-          <div class="stat-number">500+</div>
-          <div class="stat-label">Happy Customers</div>
+    <nav aria-label="Primary" role="navigation">
+        <div class="logo">
+            <img src="images/logo.svg" alt="G-Base logo" style="height:38px; display:block;" class="logo-img">
         </div>
-      </div>
-      <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-        <div class="stat-item">
-          <div class="stat-number">10M+</div>
-          <div class="stat-label">Items Printed</div>
-        </div>
-      </div>
-      <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-        <div class="stat-item">
-          <div class="stat-number">12+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-      </div>
-      <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-        <div class="stat-item">
-          <div class="stat-number">24/7</div>
-          <div class="stat-label">Support Available</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- About Section -->
-<section id="about" class="section">
-  <div class="container">
-    <div class="about-content" data-aos="fade-up">
-      <div class="about-image">
-        <svg style="width: 100%; height: 100%;" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-            </linearGradient>
-            <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-              <circle cx="20" cy="20" r="3" fill="#fff" opacity="0.2"/>
-            </pattern>
-          </defs>
-          <rect width="500" height="400" fill="url(#bgGrad)"/>
-          <rect width="500" height="400" fill="url(#dots)"/>
-          <circle cx="100" cy="80" r="40" fill="#ff6b6b" opacity="0.3"/>
-          <circle cx="400" cy="320" r="60" fill="#ffd700" opacity="0.2"/>
-          <rect x="80" y="180" width="340" height="150" fill="#fff" opacity="0.1" rx="20"/>
-        </svg>
-      </div>
-      <div class="about-text">
-        <h2>About Digital Globe</h2>
-        <p>
-          We are a leading printing service provider dedicated to delivering exceptional quality and customer satisfaction. 
-          With over a decade of experience, we've helped countless businesses bring their visions to life through professional printing solutions.
-        </p>
-        <p>
-          Our state-of-the-art equipment and skilled team ensure every project meets the highest standards of excellence. 
-          Whether you're looking for small custom orders or large-scale production runs, we've got the expertise and technology to deliver outstanding results.
-        </p>
-        <ul class="about-features">
-          <li>State-of-the-art printing equipment</li>
-          <li>Expert design and consultation services</li>
-          <li>Fast and reliable delivery</li>
-          <li>Competitive and transparent pricing</li>
-          <li>100% quality guarantee on all products</li>
-          <li>Eco-friendly printing options available</li>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+            <span></span>
+        </button>
+        <ul id="primary-nav" class="nav-links">
+            <li style="--delay:0ms"><a href="#home">Home</a></li>
+            <li style="--delay:80ms"><a href="#products">Products</a></li>
+            <li style="--delay:160ms"><a href="#services">Services</a></li>
+            <li style="--delay:240ms"><a href="#about">About</a></li>
+            <li style="--delay:320ms"><a href="#faq">FAQ</a></li>
+            <li style="--delay:400ms"><a href="#contact" class="btn btn-primary" style="padding: 8px 20px; color: #0a0b10;">Contact</a></li>
         </ul>
-        <a href="#contact" class="btn btn-primary mt-4">
-          <i class="fa-solid fa-phone"></i> Contact Us Today
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+    </nav>
 
-<!-- Services Section -->
-<section id="services" class="section">
-  <div class="container">
-    <h2 class="section-title" data-aos="fade-up">Our Premium Services</h2>
-    <div class="row g-4 mt-5">
-      <div class="col-md-4" data-aos="fade-up">
-        <div class="service-card">
-          <i class="fa-solid fa-print"></i>
-          <h5>Offset Printing</h5>
-          <p>Large volume printing with exceptional color accuracy and professional finish. Perfect for brochures, catalogs, and business materials.</p>
+    <section class="hero" id="home">
+        <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;max-width:1100px;justify-content:center;">
+            <div style="flex:1 1 420px;text-align:left;min-width:260px;">
+                <h1>Future-Proof Your Tech</h1>
+                <p>Your one-stop destination for high-performance hardware, expert repairs, and enterprise-grade IT solutions in Kinniya and across Sri Lanka.</p>
+                <div class="cta-group">
+                    <a href="#services" class="btn btn-primary">Explore Services</a>
+                    <a href="#contact" class="btn btn-outline" style="margin-left:12px;">Get A Quote</a>
+                </div>
+            </div>
+            <div style="flex:0 1 420px;min-width:260px;">
+                <img src="images/hero-repair.jpg" alt="Professional hardware repair" style="width:100%;border-radius:12px;box-shadow: 0 12px 40px rgba(11,107,58,0.3);object-fit:cover;height:320px;">
+            </div>
         </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="service-card">
-          <i class="fa-solid fa-file-lines"></i>
-          <h5>Digital Printing</h5>
-          <p>Quick turnaround, custom orders, and variable data printing. Ideal for personalized marketing materials and small production runs.</p>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="service-card">
-          <i class="fa-solid fa-shirt"></i>
-          <h5>T-Shirt Printing</h5>
-          <p>High-quality direct-to-garment and screen printing for custom apparel. Perfect for teams, events, and brand merchandise.</p>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="service-card">
-          <i class="fa-solid fa-layer-group"></i>
-          <h5>DTF & Sublimation</h5>
-          <p>Advanced transfer printing technology for vibrant, long-lasting results on textiles and hard surfaces.</p>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="service-card">
-          <i class="fa-solid fa-image"></i>
-          <h5>Large Format Printing</h5>
-          <p>Eye-catching banners, posters, and signage. Perfect for retail displays, events, and promotional campaigns.</p>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-        <div class="service-card">
-          <i class="fa-solid fa-box"></i>
-          <h5>Custom Packaging</h5>
-          <p>Custom boxes, labels, and packaging solutions that make your products stand out on the shelves.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- Portfolio/Gallery Section -->
-<section id="portfolio" class="section">
-  <div class="container">
-    <h2 class="section-title" data-aos="fade-up">Our Gallery</h2>
-    <div class="row g-4 mt-5">
-      <div class="col-md-4" data-aos="fade-up">
-        <div class="gallery-item">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <rect width="300" height="200" fill="url(#g1)"/>
-            <rect x="40" y="40" width="220" height="120" fill="#fff" opacity="0.2" rx="10"/>
-            <text x="150" y="110" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">Business Cards</text>
-          </svg>
-          <div class="gallery-overlay">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
+    <!-- Hero Image Showcase Section -->
+    <section style="padding:60px 8%;background:rgba(11,107,58,0.05);">
+        <h2 class="section-title" style="margin-bottom:48px;">Our <span>Solutions</span></h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;">
+            <div style="border-radius:14px;overflow:hidden;box-shadow: 0 10px 35px rgba(2,10,6,0.4);transition:0.35s;cursor:pointer;" class="reveal" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                <img src="images/hero-services.svg" alt="Services" style="width:100%;height:240px;object-fit:cover;">
+                <div style="padding:20px;background:rgba(255,255,255,0.02);backdrop-filter:blur(8px);">
+                    <h3 style="color:var(--accent);margin-bottom:8px;">Professional Services</h3>
+                    <p style="color:var(--muted);font-size:0.95rem;">Expert repair, upgrades, and enterprise maintenance solutions tailored to your needs.</p>
+                </div>
+            </div>
+            <div style="border-radius:14px;overflow:hidden;box-shadow: 0 10px 35px rgba(2,10,6,0.4);transition:0.35s;cursor:pointer;" class="reveal" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                <img src="images/hero-network.svg" alt="Network" style="width:100%;height:240px;object-fit:cover;">
+                <div style="padding:20px;background:rgba(255,255,255,0.02);backdrop-filter:blur(8px);">
+                    <h3 style="color:var(--accent);margin-bottom:8px;">Complete Solutions</h3>
+                    <p style="color:var(--muted);font-size:0.95rem;">Integrated IT ecosystem from hardware supply to ongoing technical support and optimization.</p>
+                </div>
+            </div>
+            <div style="border-radius:14px;overflow:hidden;box-shadow: 0 10px 35px rgba(2,10,6,0.4);transition:0.35s;cursor:pointer;" class="reveal" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                <img src="images/hero-graphic.svg" alt="Products" style="width:100%;height:240px;object-fit:cover;">
+                <div style="padding:20px;background:rgba(255,255,255,0.02);backdrop-filter:blur(8px);">
+                    <h3 style="color:var(--accent);margin-bottom:8px;">Premium Hardware</h3>
+                    <p style="color:var(--muted);font-size:0.95rem;">Quality computing products, peripherals, and networking equipment with genuine warranties.</p>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="gallery-item">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <rect width="300" height="200" fill="url(#g2)"/>
-            <circle cx="75" cy="100" r="30" fill="#fff" opacity="0.2"/>
-            <circle cx="225" cy="100" r="30" fill="#fff" opacity="0.2"/>
-            <text x="150" y="110" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">Brochures</text>
-          </svg>
-          <div class="gallery-overlay">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="gallery-item">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <rect width="300" height="200" fill="url(#g3)"/>
-            <line x1="30" y1="100" x2="270" y2="100" stroke="#fff" stroke-width="2" opacity="0.3"/>
-            <text x="150" y="110" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">Banners & Signs</text>
-          </svg>
-          <div class="gallery-overlay">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="gallery-item">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#fa709a;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#fee140;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <rect width="300" height="200" fill="url(#g4)"/>
-            <path d="M 100 150 L 120 80 L 140 120 L 160 70 L 180 140" stroke="#fff" stroke-width="2" fill="none" opacity="0.3"/>
-            <text x="150" y="175" text-anchor="middle" fill="#333" font-size="20" font-weight="bold">T-Shirt Design</text>
-          </svg>
-          <div class="gallery-overlay">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="gallery-item">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#a8edea;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#fed6e3;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <rect width="300" height="200" fill="url(#g5)"/>
-            <rect x="60" y="60" width="80" height="80" fill="#fff" opacity="0.3" rx="5"/>
-            <rect x="160" y="60" width="80" height="80" fill="#fff" opacity="0.2" rx="5"/>
-            <text x="150" y="175" text-anchor="middle" fill="#333" font-size="20" font-weight="bold">Packaging</text>
-          </svg>
-          <div class="gallery-overlay">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-        <div class="gallery-item">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#ff9a56;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#ff6a88;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <rect width="300" height="200" fill="url(#g6)"/>
-            <circle cx="100" cy="100" r="25" fill="#fff" opacity="0.3"/>
-            <circle cx="200" cy="100" r="25" fill="#fff" opacity="0.2"/>
-            <text x="150" y="175" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">Labels & Stickers</text>
-          </svg>
-          <div class="gallery-overlay">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- Testimonials Section -->
-<section id="testimonials" class="testimonial-section">
-  <div class="container">
-    <h2 class="section-title" data-aos="fade-up">Customer Testimonials</h2>
-    <div class="row mt-5">
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="testimonial-card">
-          <div class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="testimonial-text">
-            "Digital Globe delivered exceptional quality business cards for our company. The attention to detail and fast turnaround time was impressive. Highly recommended!"
-          </p>
-          <div class="testimonial-author">Ravi Perera</div>
-          <div class="testimonial-role">CEO, Tech Solutions Ltd</div>
+    <section id="products">
+        <h2 class="section-title">Premium <span>Products</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 36px;">G-Base Technologies offers a carefully curated selection of high-quality computing hardware, peripherals, and networking solutions for businesses and individuals. All products are sourced from trusted global brands and backed by genuine warranties. Whether you need enterprise-grade equipment or consumer tech, we provide competitive pricing and expert guidance.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Computing</h3>
+                <p style="font-size:0.9rem;margin-bottom:14px;color:var(--accent);">High-performance desktop and laptop solutions tailored to your needs.</p>
+                <ul>
+                    <li>Branded Desktops (Dell, HP, Lenovo)</li>
+                    <li>Gaming Laptops (ASUS, MSI, Alienware)</li>
+                    <li>Custom PC Builds & Configurations</li>
+                    <li>Workstations for Professionals</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Peripherals</h3>
+                <p style="font-size:0.9rem;margin-bottom:14px;color:var(--accent);">Premium accessories to enhance productivity and gaming experience.</p>
+                <ul>
+                    <li>Mechanical Keyboards (RGB & Standard)</li>
+                    <li>High-DPI Gaming & Office Mice</li>
+                    <li>4K & Ultra-wide Monitors</li>
+                    <li>Professional Laser & Inkjet Printers</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Networking</h3>
+                <p style="font-size:0.9rem;margin-bottom:14px;color:var(--accent);">Enterprise-grade networking for seamless connectivity.</p>
+                <ul>
+                    <li>Gigabit & Wi-Fi 6 Routers</li>
+                    <li>Managed Network Switches</li>
+                    <li>Cat6 & Fiber Optic Cabling</li>
+                    <li>WiFi Extenders & Access Points</li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="testimonial-card">
-          <div class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="testimonial-text">
-            "We've been working with Digital Globe for over 3 years. Their consistent quality, professional service, and reasonable prices make them our trusted partner."
-          </p>
-          <div class="testimonial-author">Samantha Silva</div>
-          <div class="testimonial-role">Marketing Director, Fashion Hub</div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Showcase <span>Gallery</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 24px;">Explore our curated collection of premium products and professional installations. Each image showcases the quality and precision of our hardware offerings, from high-end workstations to cutting-edge gaming setups. Our products are expertly configured and tested before delivery to ensure optimal performance.</p>
+        <div class="gallery">
+            <div class="thumb reveal"><img src="images/product1.svg" alt="product 1" style="width:100%;height:100%;object-fit:contain;"/></div>
+            <div class="thumb reveal"><img src="images/product2.svg" alt="product 2" style="width:100%;height:100%;object-fit:contain;"/></div>
+            <div class="thumb reveal"><img src="images/product3.svg" alt="product 3" style="width:100%;height:100%;object-fit:contain;"/></div>
+            <div class="thumb reveal"><img src="images/product1.svg" alt="product 4" style="width:100%;height:100%;object-fit:contain;"/></div>
         </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-        <div class="testimonial-card">
-          <div class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="testimonial-text">
-            "The custom t-shirt printing service is outstanding! Perfect colors, comfortable fit, and design quality exceeded expectations. Will definitely order again!"
-          </p>
-          <div class="testimonial-author">Ahmed Hassan</div>
-          <div class="testimonial-role">Event Organizer</div>
+    </section>
+
+    <section id="photos">
+        <h2 class="section-title">Photos <span>Gallery</span></h2>
+        <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">
+            <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px;">
+                <img src="images/photo1.svg" alt="Workshop setup" class="thumb reveal" style="width:100%;border-radius:12px;" />
+                <img src="images/photo2.svg" alt="Onsite repair" class="thumb reveal" style="width:100%;border-radius:12px;" />
+            </div>
+            <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px;">
+                <img src="images/photo3.svg" alt="Custom builds" class="thumb reveal" style="width:100%;border-radius:12px;" />
+                <img src="images/photo4-pc-repair.svg" alt="Professional PC repair" class="thumb reveal" style="width:100%;border-radius:12px;" />
+            </div>
         </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100" style="margin-top: 20px;">
-        <div class="testimonial-card">
-          <div class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="testimonial-text">
-            "Outstanding service from start to finish. The team was very helpful with design suggestions and the final product looked even better than I imagined!"
-          </p>
-          <div class="testimonial-author">Priya Mendis</div>
-          <div class="testimonial-role">Small Business Owner</div>
+    </section>
+
+    <section id="services" style="background: #0d0e14;">
+        <h2 class="section-title">Professional <span>Services</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 36px;">G-Base Technologies provides comprehensive IT services designed to keep your systems running smoothly. From preventative maintenance to emergency repairs, our certified technicians deliver expert solutions with minimal downtime. We stand behind our work with professional guarantees and transparent service agreements.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Repair & Care</h3>
+                <p>Expert diagnostics and chip-level repairs for laptops and motherboards with quick turnaround. We handle liquid damage, hardware failures, power issues, and component replacements. Average repair time: 24-48 hours for most issues.</p>
+            </div>
+            <div class="card">
+                <h3>Upgrades & Optimization</h3>
+                <p>Boost speed and performance with SSD installations, RAM expansions, and GPU upgrades for creators and gamers. We also offer driver updates, system optimization, and malware removal services to maximize your existing hardware's potential.</p>
+            </div>
+            <div class="card">
+                <h3>Enterprise Solutions</h3>
+                <p>Annual Maintenance Contracts (AMC) and secure data recovery for small businesses. Includes preventative maintenance, emergency support, parts replacement, and data backup solutions. We tailor SLAs to match your business needs.</p>
+            </div>
         </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200" style="margin-top: 20px;">
-        <div class="testimonial-card">
-          <div class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="testimonial-text">
-            "Best printing service in town! Quick delivery, excellent quality, and their customer service team is always ready to help with any concerns or questions."
-          </p>
-          <div class="testimonial-author">David Wijesinghe</div>
-          <div class="testimonial-role">Graphic Designer</div>
+    </section>
+
+    <section id="pricing">
+        <h2 class="section-title">Enterprise <span>Plans</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 36px;">Choose a flexible plan tailored to your business size and IT needs. All plans include 24/7 technical support, genuine parts warranty, and priority response times. We offer transparent SL-friendly pricing with no hidden fees. Contact us for custom quotes on larger deployments or specialized requirements.</p>
+        <div class="grid">
+            <div class="card reveal">
+                <h3>Basic</h3>
+                <p>Perfect for small businesses and startups looking for essential IT support.</p>
+                <ul style="margin-top:12px;">
+                    <li>Monthly health-check & optimization</li>
+                    <li>On-site support (4 hours response)</li>
+                    <li>Parts discount (15% off)</li>
+                    <li>Email support included</li>
+                </ul>
+                <p style="font-weight:800;margin-top:16px;color:var(--accent);">From LKR 12,000 / mo</p>
+            </div>
+            <div class="card reveal">
+                <h3>Pro</h3>
+                <p>Ideal for growing companies needing proactive support and priority service.</p>
+                <ul style="margin-top:12px;">
+                    <li>24/7 remote support available</li>
+                    <li>Priority repair (2 hour response)</li>
+                    <li>Quarterly system audits</li>
+                    <li>Parts discount (25% off)</li>
+                </ul>
+                <p style="font-weight:800;margin-top:16px;color:var(--accent);">From LKR 28,000 / mo</p>
+            </div>
+            <div class="card reveal">
+                <h3>Enterprise</h3>
+                <p>Comprehensive solution for large organizations requiring dedicated support.</p>
+                <ul style="margin-top:12px;">
+                    <li>Dedicated engineer assigned</li>
+                    <li>SLA guarantee (99% uptime)</li>
+                    <li>Onsite deployments & managed services</li>
+                    <li>Parts & software included</li>
+                </ul>
+                <p style="font-weight:800;margin-top:16px;color:var(--accent);">Custom Pricing</p>
+            </div>
         </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300" style="margin-top: 20px;">
-        <div class="testimonial-card">
-          <div class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="testimonial-text">
-            "We ordered bulk printing for our conference and Digital Globe handled everything perfectly. Professional, reliable, and worth every penny!"
-          </p>
-          <div class="testimonial-author">Nadia Khan</div>
-          <div class="testimonial-role">Event Coordinator</div>
+    </section>
+
+    <section id="testimonials">
+        <h2 class="section-title">Trusted <span>By</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 36px;">Over 500+ satisfied clients across Sri Lanka rely on G-Base Technologies for their IT needs. From startups to established enterprises, our commitment to excellence and customer satisfaction has earned us industry recognition and loyal partnerships.</p>
+        <div class="grid">
+            <div class="card reveal">
+                <h3>Acme Logistics</h3>
+                <p style="color:var(--muted);">&quot;G-Base helped us migrate 50+ users to new systems with zero downtime. Their technical expertise and professional approach made the entire process seamless. Highly recommended for any enterprise migration.&quot;</p>
+                <p style="font-size:0.9rem;color:var(--muted);margin-top:8px;">— Operations Manager, Acme Logistics</p>
+            </div>
+            <div class="card reveal">
+                <h3>Heritage Hospital</h3>
+                <p style="color:var(--muted);">&quot;Quick response times and reliable onsite service have been critical for our clinic operations. G-Base's technicians understand the importance of uptime in healthcare. Lifesaving support, literally.&quot;</p>
+                <p style="font-size:0.9rem;color:var(--muted);margin-top:8px;">— IT Lead, Heritage Hospital</p>
+            </div>
+            <div class="card reveal">
+                <h3>BrightEdu</h3>
+                <p style="color:var(--muted);">&quot;Custom builds and long-term support have made G-Base our preferred partner for educational hardware. Their pricing is competitive and the quality is consistently excellent.&quot;</p>
+                <p style="font-size:0.9rem;color:var(--muted);margin-top:8px;">— Founder, BrightEdu</p>
+            </div>
+            <div class="card reveal">
+                <h3>NexGen Creatives</h3>
+                <p style="color:var(--muted);">&quot;We needed high-performance workstations for our design team and G-Base delivered exactly what we needed. Their technical consultation saved us thousands.&quot;</p>
+                <p style="font-size:0.9rem;color:var(--muted);margin-top:8px;">— Project Lead, NexGen Creatives</p>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- Call to Action Section -->
-<section style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 70px 0; margin: 60px 0; text-align: center;">
-  <div class="container" data-aos="zoom-in">
-    <h2 style="color: white; margin-bottom: 20px; font-size: 2.5rem;">Ready to Start Your Printing Project?</h2>
-    <p style="font-size: 1.15rem; margin-bottom: 30px; opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto;">
-      Get a free consultation and quote today. Our team is ready to bring your printing ideas to life with professional quality and fast service.
-    </p>
-    <a href="#contact" class="btn btn-outline-light btn-lg">
-      <i class="fa-solid fa-envelope"></i> Request a Free Quote Now
-    </a>
-  </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="contact-section">
-  <div class="container" data-aos="fade-up">
-    <h2 style="color: white; font-size: 2.8rem; margin-bottom: 50px; text-align: center;">Get In Touch With Us</h2>
-    
-    <div class="contact-info">
-      <div class="contact-item" data-aos="fade-up">
-        <i class="fa-solid fa-map-location-dot"></i>
-        <h5>Visit Us</h5>
-        <p>Main Street<br>Central College Road<br>Kinniya 05</p>
-      </div>
-      <div class="contact-item" data-aos="fade-up" data-aos-delay="100">
-        <i class="fa-solid fa-phone"></i>
-        <h5>Call Us</h5>
-        <p><a href="tel:+94774134984" style="color: white; text-decoration: none;">+94 77 413 4984</a><br><small>Available 24/7</small></p>
-      </div>
-      <div class="contact-item" data-aos="fade-up" data-aos-delay="200">
-        <i class="fa-solid fa-envelope"></i>
-        <h5>Email Us</h5>
-        <p><a href="mailto:digitalglobe@gmail.com" style="color: white; text-decoration: none;">digitalglobe@gmail.com</a><br><small>Response within 2 hours</small></p>
-      </div>
-    </div>
-
-    <!-- Google Map -->
-    <div class="map-container" data-aos="zoom-in" data-aos-delay="300">
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962143.5!2d79.52087!3d7.8731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sSri%20Lanka!2s!5e0!3m2!1sen!2slk!4v1673000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer>
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-col">
-        <h5><i class="fa-solid fa-globe"></i> Digital Globe</h5>
-        <p>Premium printing solutions for modern businesses. Quality guaranteed, every time. Transform your ideas into reality with professional printing services.</p>
-        <div class="social-links">
-          <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
-          <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+    <section id="about">
+        <h2 class="section-title">Why <span>G-Base?</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 36px;">G-Base Technologies has established itself as a trusted partner for IT solutions in Sri Lanka through years of dedication to quality service and customer satisfaction. Here's what sets us apart from the competition.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>🎯 Our Mission</h3>
+                <p>To deliver affordable, reliable, and up-to-date technology solutions that empower businesses and individuals across Sri Lanka. We believe technology should be accessible, not intimidating.</p>
+            </div>
+            <div class="card">
+                <h3>✓ Certified Excellence</h3>
+                <p>Our technicians hold industry certifications and stay updated with the latest technologies. We maintain partnerships with major hardware manufacturers for genuine products and priority support.</p>
+            </div>
+            <div class="card">
+                <h3>💰 Transparent Pricing</h3>
+                <p>No hidden fees. No surprise charges. We provide detailed quotes upfront and stand by our pricing. Our commitment to transparency has earned the trust of hundreds of businesses.</p>
+            </div>
+            <div class="card">
+                <h3>🚀 Fast Turnaround</h3>
+                <p>Most repairs are completed within 24-48 hours. We understand that downtime costs money, so we prioritize speed without compromising quality.</p>
+            </div>
+            <div class="card">
+                <h3>🌍 Nationwide Reach</h3>
+                <p>Based in Kinniya but serving all of Sri Lanka. Whether you're in Colombo or the Northern Province, we deliver quality products and services to your doorstep.</p>
+            </div>
+            <div class="card">
+                <h3>📞 Dedicated Support</h3>
+                <p>Our support team is responsive and knowledgeable. We don't just fix problems; we help you understand your technology and make informed decisions.</p>
+            </div>
         </div>
-      </div>
-      <div class="footer-col">
-        <h5>Services</h5>
-        <a href="#services">Offset Printing</a>
-        <a href="#services">Digital Printing</a>
-        <a href="#services">T-Shirt Printing</a>
-        <a href="#services">Sublimation Services</a>
-      </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <a href="#about">About Us</a>
-        <a href="#portfolio">Our Portfolio</a>
-        <a href="#testimonials">Client Reviews</a>
-        <a href="#contact">Contact Us</a>
-      </div>
-      <div class="footer-col">
-        <h5>Newsletter</h5>
-        <p>Subscribe to get updates on new services and special offers.</p>
-        <input type="email" placeholder="Your email" style="width: 100%; padding: 10px; border: none; border-radius: 5px; margin-bottom: 10px;">
-        <button class="btn btn-primary" style="width: 100%; border-radius: 5px;">Subscribe</button>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Digital Globe Printing Shop. All rights reserved. | Crafted with <i class="fa-solid fa-heart" style="color: var(--secondary);"></i> for quality printing</p>
-    </div>
-  </div>
-</footer>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <h2 id="repair-count">0</h2>
+                <p>Repairs Weekly</p>
+            </div>
+            <div class="stat-item">
+                <h2 id="client-count">0</h2>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h2 id="warranty-count">0</h2>
+                <p>% Genuine Parts</p>
+            </div>
+            <div class="stat-item">
+                <h2 style="color:var(--accent);">5+</h2>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
 
-<!-- JS CDNs -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <section id="location">
+        <h2 class="section-title">Our Presence in <span>Sri Lanka</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 36px;">G-Base Technologies maintains a strong presence across Sri Lanka, with our headquarters in Kinniya and service coverage extending to every corner of the island. We combine local expertise with national reach to deliver consistent, quality service.</p>
+        <div class="map-wrapper">
+            <div class="map-card">
+                <iframe src="https://www.google.com/maps?q=sri+lanka&z=6&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-info">
+                <h3>🏢 Serving Locally, Supporting Nationally</h3>
+                <p>G-Base Technologies has grown to become one of Sri Lanka's trusted IT service providers. Our main office in Kinniya serves as our operational hub, where we maintain inventory, handle repairs, and coordinate nationwide support.</p>
+                <p style="margin-top:14px;font-weight:600;color:var(--dark);">What We Offer:</p>
+                <ul style="margin-top:8px;">
+                    <li>✓ Nationwide delivery & pickup services</li>
+                    <li>✓ On-site support for enterprise clients</li>
+                    <li>✓ Local hardware sourcing & warranty support</li>
+                    <li>✓ Same-day shipping to major cities</li>
+                    <li>✓ Remote technical support 24/7</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="margin-top:16px;display:inline-block;">Contact Sales</a>
+            </div>
+        </div>
+    </section>
 
-<script>
-  // Initialize AOS (Animations on Scroll)
-  AOS.init({
-    duration: 1000,
-    once: true,
-    offset: 100
-  });
+    <section id="faq" style="background: rgba(11, 107, 58, 0.1);">
+        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:900px;margin:0 auto 36px;">Got questions? We've compiled answers to the most common inquiries about our products and services.</p>
+        <div style="max-width:800px;margin:0 auto;">
+            <div style="margin-bottom:20px;padding:20px;background:rgba(255,255,255,0.02);border-radius:12px;border-left:3px solid var(--primary);">
+                <h3 style="color:var(--accent);margin-bottom:8px;">What warranty do you offer on hardware?</h3>
+                <p style="color:var(--muted);">All products come with genuine manufacturer warranty (typically 1-3 years depending on product). We also offer extended warranty options. Every item is tested before delivery to ensure it arrives in perfect condition.</p>
+            </div>
+            <div style="margin-bottom:20px;padding:20px;background:rgba(255,255,255,0.02);border-radius:12px;border-left:3px solid var(--primary);">
+                <h3 style="color:var(--accent);margin-bottom:8px;">How quickly can you repair my device?</h3>
+                <p style="color:var(--muted);">Most repairs are completed within 24-48 hours. However, for urgent issues, we offer express repair services. Complex cases may take longer, but we always provide updates and estimated completion times.</p>
+            </div>
+            <div style="margin-bottom:20px;padding:20px;background:rgba(255,255,255,0.02);border-radius:12px;border-left:3px solid var(--primary);">
+                <h3 style="color:var(--accent);margin-bottom:8px;">Do you provide services outside Kinniya?</h3>
+                <p style="color:var(--muted);">Yes! We offer nationwide delivery and on-site support across Sri Lanka. Whether you're in Colombo, Jaffna, or Galle, we can serve you. Contact us for details on delivery times and on-site support availability.</p>
+            </div>
+            <div style="margin-bottom:20px;padding:20px;background:rgba(255,255,255,0.02);border-radius:12px;border-left:3px solid var(--primary);">
+                <h3 style="color:var(--accent);margin-bottom:8px;">Can you build custom PCs to my specifications?</h3>
+                <p style="color:var(--muted);">Absolutely! We specialize in custom builds for gaming, work, and general use. Our team will consult with you on specifications, budget, and performance needs. We source quality components and ensure optimal compatibility.</p>
+            </div>
+            <div style="margin-bottom:20px;padding:20px;background:rgba(255,255,255,0.02);border-radius:12px;border-left:3px solid var(--primary);">
+                <h3 style="color:var(--accent);margin-bottom:8px;">What if I'm not satisfied with the service?</h3>
+                <p style="color:var(--muted);">Your satisfaction is our priority. We stand behind our work with a satisfaction guarantee. If you're not happy, we'll work with you to make it right or provide a refund.</p>
+            </div>
+        </div>
+    </section>
 
-  // Navbar scroll effect
-  const navbar = document.querySelector('.navbar');
-  window.addEventListener('scroll', function() {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
+    <section id="contact-form" aria-labelledby="contact-heading">
+        <div style="max-width:900px;margin:18px auto 36px;">
+            <h2 class="section-title" id="contact-heading">Get In Touch</h2>
+            <p style="text-align:center;color:var(--muted);margin:0 auto 24px;max-width:800px;">Have questions about our products or services? Need a custom quote? Our team is ready to help. Fill out the form below and we'll get back to you within 24 hours. For urgent matters, feel free to call us directly.</p>
+            <form id="contactUs" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;border-radius:12px;padding:18px;background:rgba(255,255,255,0.02);backdrop-filter:blur(6px);">
+                <input type="text" name="name" placeholder="Full name" aria-label="Full name" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--light);" />
+                <input type="email" name="email" placeholder="Email address" aria-label="Email address" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--light);" />
+                <input type="text" name="company" placeholder="Company (optional)" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--light);grid-column:1 / -1;" />
+                <input type="text" name="phone" placeholder="Phone number (optional)" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--light);grid-column:1 / -1;" />
+                <textarea name="message" placeholder="How can we help?" aria-label="Message" rows="4" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--light);grid-column:1 / -1;"></textarea>
+                <div style="grid-column:1 / -1;display:flex;gap:12px;justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="reset" class="btn btn-outline">Reset</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
+    <button id="sticky-cta" class="btn btn-primary" aria-label="Contact sales">Contact Sales</button>
 
-  // Counter animation for stats
-  function animateCounters() {
-    const numbers = document.querySelectorAll('.stat-number');
-    
-    numbers.forEach(num => {
-      const target = parseInt(num.textContent);
-      let current = 0;
-      const increment = target / 30;
-      
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-          num.textContent = num.dataset.original || num.textContent;
-          clearInterval(timer);
-        } else {
-          if (num.textContent.includes('+')) {
-            num.textContent = Math.floor(current) + '+';
-          } else if (num.textContent.includes('/7')) {
-            num.textContent = num.dataset.original;
-          } else {
-            num.textContent = Math.floor(current) + (target > 100 ? 'M+' : '+');
-          }
+    <footer id="contact">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin-bottom:32px;">
+            <div class="contact-info">
+                <h2 style="margin-bottom:16px;">G-Base Technologies</h2>
+                <p style="margin-bottom:8px;">📍 Main Street, Kinniya 02, Sri Lanka</p>
+                <p style="margin-bottom:8px;">📧 support@gbase.tech</p>
+                <p style="margin-bottom:16px;">📞 +94 XXX XXX XXX</p>
+                <p style="font-size:0.9rem;color:#888;">Operating Hours:<br/>Mon-Sat: 9:00 AM - 6:00 PM<br/>Sun: Closed</p>
+            </div>
+            <div>
+                <h3 style="color:var(--light);margin-bottom:16px;">Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li style="margin-bottom:8px;"><a href="#products" style="color:var(--muted);text-decoration:none;">Products</a></li>
+                    <li style="margin-bottom:8px;"><a href="#services" style="color:var(--muted);text-decoration:none;">Services</a></li>
+                    <li style="margin-bottom:8px;"><a href="#pricing" style="color:var(--muted);text-decoration:none;">Pricing Plans</a></li>
+                    <li style="margin-bottom:8px;"><a href="#about" style="color:var(--muted);text-decoration:none;">About Us</a></li>
+                    <li style="margin-bottom:8px;"><a href="#faq" style="color:var(--muted);text-decoration:none;">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="color:var(--light);margin-bottom:16px;">Services</h3>
+                <ul style="list-style:none;">
+                    <li style="margin-bottom:8px;"><a href="#services" style="color:var(--muted);text-decoration:none;">Hardware Repair</a></li>
+                    <li style="margin-bottom:8px;"><a href="#services" style="color:var(--muted);text-decoration:none;">Custom PC Builds</a></li>
+                    <li style="margin-bottom:8px;"><a href="#services" style="color:var(--muted);text-decoration:none;">System Upgrades</a></li>
+                    <li style="margin-bottom:8px;"><a href="#services" style="color:var(--muted);text-decoration:none;">Data Recovery</a></li>
+                    <li style="margin-bottom:8px;"><a href="#services" style="color:var(--muted);text-decoration:none;">Enterprise Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;">
+            <div class="social-icons" style="margin-bottom:16px;">
+                <a href="#" style="color:var(--muted);margin:0 12px;text-decoration:none;transition:0.3s;">Facebook</a>
+                <a href="#" style="color:var(--muted);margin:0 12px;text-decoration:none;transition:0.3s;">Instagram</a>
+                <a href="#" style="color:var(--muted);margin:0 12px;text-decoration:none;transition:0.3s;">WhatsApp</a>
+                <a href="#" style="color:var(--muted);margin:0 12px;text-decoration:none;transition:0.3s;">LinkedIn</a>
+            </div>
+            <p style="font-size: 0.8rem; color: #555;margin-bottom:8px;">&copy; 2026 G-Base Technologies. All rights reserved.</p>
+            <p style="font-size: 0.8rem; color: #555;"><a href="#" style="color:#888;text-decoration:none;">Privacy Policy</a> | <a href="#" style="color:#888;text-decoration:none;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple counter animation
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
         }
-      }, 30);
-    });
-  }
 
-  // Trigger counter animation on scroll
-  let counterAnimated = false;
-  window.addEventListener('scroll', function() {
-    const statsSection = document.querySelector('.stats-section');
-    if (statsSection) {
-      const rect = statsSection.getBoundingClientRect();
-      if (rect.top < window.innerHeight && !counterAnimated) {
-        counterAnimated = true;
-        animateCounters();
-      }
-    }
-  });
-</script>
+        // Trigger animation when scrolling to about section
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateValue(document.getElementById("repair-count"), 0, 50, 2000);
+                    animateValue(document.getElementById("client-count"), 0, 500, 2000);
+                    animateValue(document.getElementById("warranty-count"), 0, 100, 2000);
+                    observer.disconnect();
+                }
+            });
+        });
 
+        observer.observe(document.querySelector('#about'));
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Reveal elements (cards, thumbs, map) when they enter viewport
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(r => revealObserver.observe(r));
+
+        // Header nav stagger animation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const nav = document.querySelector('nav');
+            // mark nav as ready to reveal items after a short delay
+            setTimeout(() => nav.classList.add('nav-ready'), 260);
+        });
+
+        // Mobile nav toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                const open = document.body.classList.toggle('nav-open');
+                navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        }
+
+        // Close mobile nav when link clicked
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+            if (document.body.classList.contains('nav-open')) {
+                document.body.classList.remove('nav-open');
+                document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false');
+            }
+        }));
+
+        // Contact form basic handling
+        const contactForm = document.getElementById('contactUs');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(contactForm);
+                const name = formData.get('name')?.toString().trim();
+                const email = formData.get('email')?.toString().trim();
+                const message = formData.get('message')?.toString().trim();
+                if (!name || !email || !message) {
+                    alert('Please fill required fields.');
+                    return;
+                }
+                // Placeholder: here you'd send the data to your server.
+                contactForm.reset();
+                alert('Thanks — we received your message. We will contact you shortly.');
+            });
+        }
+
+        // Sticky CTA scroll to contact
+        const sticky = document.getElementById('sticky-cta');
+        if (sticky) {
+            sticky.addEventListener('click', () => {
+                const target = document.getElementById('contact-form') || document.getElementById('contact');
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    </script>
 </body>
 </html>

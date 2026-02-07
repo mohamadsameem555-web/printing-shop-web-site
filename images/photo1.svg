@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f0f4f1" />
+      <stop offset="1" stop-color="#e0e8e4" />
+    </linearGradient>
+    <linearGradient id="wood1" x1="0" x2="1">
+      <stop offset="0" stop-color="#8b7355" />
+      <stop offset="1" stop-color="#a0826d" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg1)" />
+  <rect x="40" y="380" width="720" height="200" fill="url(#wood1)" rx="8" />
+  <ellipse cx="400" cy="580" rx="360" ry="20" fill="#00000020" />
+  <rect x="100" y="200" width="300" height="180" rx="12" fill="#c0c0c0" stroke="#888" stroke-width="2" />
+  <rect x="115" y="220" width="270" height="130" fill="#1a1a2e" />
+  <rect x="115" y="220" width="270" height="130" fill="#0099ff" opacity="0.4" />
+  <rect x="120" y="225" width="120" height="40" fill="#ffffff" opacity="0.3" rx="4" />
+  <rect x="115" y="360" width="270" height="20" fill="#a0a0a0" />
+  <rect x="450" y="280" width="12" height="140" fill="#ff6b35" rx="6" />
+  <circle cx="456" cy="270" r="14" fill="#ffd700" />
+  <circle cx="550" cy="300" r="35" fill="none" stroke="#ff6b35" stroke-width="8" />
+  <line x1="575" y1="325" x2="610" y2="360" stroke="#ff6b35" stroke-width="8" />
+  <circle cx="650" cy="240" r="20" fill="#ffed4e" />
+  <circle cx="650" cy="240" r="15" fill="#ffff99" opacity="0.8" />
+  <text x="40" y="560" font-family="Inter, Arial" font-size="28" fill="#0b6b3a" font-weight="bold">💻 Expert Laptop Repair</text>
+</svg>

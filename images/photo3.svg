@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg3" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fafafa" />
+      <stop offset="1" stop-color="#f0f0f0" />
+    </linearGradient>
+    <linearGradient id="rgb1" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff0000" />
+      <stop offset="0.5" stop-color="#00ff00" />
+      <stop offset="1" stop-color="#0000ff" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)" />
+  <rect x="40" y="350" width="720" height="200" fill="#8b7355" rx="8" />
+  <rect x="80" y="100" width="140" height="180" rx="8" fill="#222" stroke="#ff0000" stroke-width="3" />
+  <rect x="95" y="120" width="110" height="90" fill="#1a1a1a" />
+  <g fill="url(#rgb1)" opacity="0.7">
+    <circle cx="105" cy="140" r="6" />
+    <circle cx="125" cy="150" r="6" />
+    <circle cx="145" cy="145" r="6" />
+  </g>
+  <rect x="270" y="100" width="140" height="180" rx="8" fill="#0066cc" stroke="#0066ff" stroke-width="3" />
+  <rect x="285" y="120" width="110" height="90" fill="#004499" />
+  <circle cx="340" cy="165" r="8" fill="#00ffff" />
+  <rect x="460" y="100" width="140" height="180" rx="8" fill="#d0d0d0" stroke="#999" stroke-width="3" />
+  <rect x="475" y="120" width="110" height="90" fill="#a0a0a0" />
+  <circle cx="530" cy="165" r="8" fill="#ff9900" />
+  <circle cx="680" cy="150" r="40" fill="#00cc00" stroke="#00aa00" stroke-width="3" />
+  <text x="665" y="165" font-family="Arial" font-size="48" fill="#ffffff" font-weight="bold">✓</text>
+  <text x="620" y="280" font-size="24" fill="#ffcc00">★★★★★</text>
+  <text x="40" y="560" font-family="Inter, Arial" font-size="28" fill="#0b6b3a" font-weight="bold">🎮 Custom Gaming & Pro Builds</text>
+</svg>

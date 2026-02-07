@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <linearGradient id="lg" x1="0" x2="1">
+      <stop offset="0" stop-color="#e9f7ef" stop-opacity="1"/>
+      <stop offset="1" stop-color="#0b6b3a" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="80" rx="12" fill="transparent"/>
+  <g fill="url(#lg)">
+    <text x="18" y="48" font-family="Inter, Arial" font-weight="800" font-size="34">G-Base</text>
+  </g>
+</svg>

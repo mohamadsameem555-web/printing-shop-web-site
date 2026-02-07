@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg4" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e8f4f1" />
+      <stop offset="1" stop-color="#d8e8e3" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg4)" />
+  <circle cx="120" cy="100" r="35" fill="#d4a574" />
+  <rect x="95" y="140" width="50" height="120" fill="#0066cc" rx="4" />
+  <rect x="40" y="160" width="55" height="20" fill="#d4a574" rx="10" />
+  <rect x="185" y="160" width="55" height="20" fill="#d4a574" rx="10" />
+  <rect x="280" y="80" width="140" height="200" rx="10" fill="#222" stroke="#ff6b35" stroke-width="4" />
+  <rect x="295" y="100" width="110" height="140" fill="#0099ff" opacity="0.6" />
+  <ellipse cx="350" cy="160" rx="60" ry="50" fill="#00ffff" opacity="0.3" />
+  <rect x="480" y="120" width="45" height="180" fill="#ff6b35" rx="6" />
+  <circle cx="503" cy="140" r="10" fill="#ffd700" />
+  <rect x="530" y="160" width="80" height="100" fill="#999" rx="6" />
+  <circle cx="570" cy="190" r="25" fill="none" stroke="#ff6b35" stroke-width="4" />
+  <line x1="590" y1="210" x2="620" y2="240" stroke="#ff6b35" stroke-width="4" />
+  <circle cx="680" cy="100" r="35" fill="#00cc00" stroke="#00aa00" stroke-width="2" />
+  <text x="665" y="115" font-family="Arial" font-size="32" fill="#fff">Pro</text>
+  <rect x="40" y="380" width="720" height="180" fill="#8b7355" rx="8" />
+  <text x="40" y="560" font-family="Inter, Arial" font-size="28" fill="#0b6b3a" font-weight="bold">👨‍🔧 Certified Expert Support</text>
+</svg>
